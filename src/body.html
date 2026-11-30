@@ -1,0 +1,119 @@
+
+<div id="app">
+  <section id="splash" class="screen">
+    <div class="sky"></div><div class="snowlayer"></div>
+    <h1 class="logo">Ajudants <span>de l'Elf</span></h1>
+    <div class="splashrow" id="splashRow"></div>
+    <button class="startbtn" id="startBtn" type="button">Comencem!</button>
+    <div class="note">L'adult fa clic al botó per activar el so i la pantalla completa.</div>
+    <div class="adm"><button class="btnadm" id="gear0" type="button">⚙ Configuració</button></div>
+  </section>
+
+  <section id="video" class="screen" hidden>
+    <div class="stage" id="stage"></div>
+    <div class="adm"><button class="btnadm" id="skipVideo" type="button">⏭ Saltar el vídeo</button></div>
+  </section>
+
+  <section id="pick" class="screen" hidden>
+    <div class="sky"></div><div class="snowlayer"></div>
+    <div class="topbar"><div class="elfhead"></div><div class="bubble"><div class="q" id="pickQ">QUI VOLS SER AVUI?</div></div><div class="pausebtn" data-pause><div><b>⏸</b>DESCANSAR</div></div></div>
+    <div class="pickopts" id="pickOpts"></div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div class="sky"></div><div class="snowlayer"></div>
+    <div class="topbar"><div class="elfhead"></div><div class="bubble"><img class="qp" alt="" id="gameQp"><div class="q" id="gameQ"></div></div><div class="pausebtn" data-pause><div><b>⏸</b>DESCANSAR</div></div></div>
+    <div class="strip" id="gameStrip"></div>
+    <div class="opts" id="gameOpts"></div>
+  </section>
+
+  <section id="sentence" class="screen" hidden>
+    <div class="sky"></div><div class="snowlayer"></div>
+    <div class="topbar"><div class="elfhead"></div><div class="bubble"><div class="q">LA TEVA TRASTADA</div></div><div class="pausebtn" data-pause><div><b>⏸</b>DESCANSAR</div></div></div>
+    <div class="center"><div class="strip" id="sentStrip"></div><div class="fulltext" id="sentText"></div></div>
+    <div class="actions" id="sentActs"></div>
+    <div class="duo" id="sentDuo"></div>
+  </section>
+
+  <section id="final" class="screen" hidden>
+    <div class="sky"></div><div class="snowlayer"></div>
+    <div class="topbar"><div class="elfhead"></div><div class="bubble"><div class="q" id="finalQ">LES TEVES TRASTADES</div></div><div class="pausebtn" data-pause><div><b>⏸</b>DESCANSAR</div></div></div>
+    <div class="list" id="finalList"></div>
+    <div class="actions" id="finalActs" style="height:22vh"></div>
+  </section>
+
+  <div id="pause" hidden><div class="t">DESCANSEM UNA MICA</div><div id="resumeSlot"></div></div>
+  <div class="adm" id="admGame" hidden><button class="btnadm" id="homeBtn" type="button">⌂ Inici</button><button class="btnadm" id="gear1" type="button">⚙ Configuració</button></div>
+</div>
+
+<div id="settings" hidden>
+  <div class="panel" role="dialog" aria-labelledby="setTitle">
+    <h2 id="setTitle">Configuració</h2>
+    <p>Per a la mestra o el professional. Els canvis es desen sols en aquest navegador. Aquesta finestra només funciona amb clic (la mirada no hi actua).</p>
+
+    <fieldset><legend>Les nenes</legend>
+      <label>Nom de la nena 1 <small>(pell morena, dues cuetes, li agrada el rosa, cadira vermella)</small><input type="text" id="c-nm1" data-k="nm1" maxlength="18" placeholder="Lluna"></label>
+      <label>Nom de la nena 2 <small>(ulleres blaves, dues cuetes, jersei i texans, cadira blava)</small><input type="text" id="c-nm2" data-k="nm2" maxlength="18" placeholder="Mar"></label>
+      <label>Qui juga en començar
+        <select id="c-fixChar" data-k="fixChar"><option value="">Que ho triï la nena</option><option value="nena1">Sempre la nena 1</option><option value="nena2">Sempre la nena 2</option></select></label>
+      <label class="chk"><input type="checkbox" id="c-video" data-k="video"> Mostrar el vídeo de l'elf en començar</label>
+      <p class="wide" style="margin:0"><small>Si no escriviu cap nom, surten Lluna i Mar. La veu gravada diu aquests dos noms; amb un altre nom, l'elf parla sense dir-lo, tret que descarregueu la veu Ona o trieu una veu de l'ordinador.</small></p>
+    </fieldset>
+
+    <fieldset><legend>Trastades</legend>
+      <div class="wide"><b style="font:700 15px var(--body)">Persones que surten (A QUI?)</b><div class="cats" id="peopleChecks" style="margin-top:6px"></div></div>
+      <label>Logopeda <select id="c-logoM" data-k="logoM" data-bool=""><option value="">Dona (LA LOGOPEDA)</option><option value="1">Home (EL LOGOPEDA)</option></select></label>
+      <label>Fisioterapeuta <select id="c-fisioM" data-k="fisioM" data-bool=""><option value="">Dona (LA FISIOTERAPEUTA)</option><option value="1">Home (EL FISIOTERAPEUTA)</option></select></label>
+      <div class="wide"><b style="font:700 15px var(--body)">Què pot fer l'elf (verbs)</b><div class="cats" id="verbChecks" style="margin-top:6px"></div></div>
+    </fieldset>
+
+    <fieldset><legend>Preguntes de l'elf</legend>
+      <label>Nombre de preguntes després de cada trastada <output data-for="nq"></output><input type="range" id="c-nq" data-k="nq" min="0" max="5" step="1"></label>
+      <label>Opcions de resposta <select id="c-qopts" data-k="qopts" data-num=""><option value="2">2 opcions</option><option value="3">3 opcions</option><option value="4">4 opcions</option></select></label>
+      <label class="chk"><input type="checkbox" id="c-ynq" data-k="ynq"> Incloure preguntes de SÍ / NO</label>
+      <label class="chk"><input type="checkbox" id="c-qStrip" data-k="qStrip"> Deixar la frase a la vista durant les preguntes</label>
+      <label class="chk"><input type="checkbox" id="c-more" data-k="more"> Preguntar si vol fer una altra trastada</label>
+    </fieldset>
+
+    <fieldset><legend>Veu</legend>
+      <label class="chk"><input type="checkbox" id="c-voice" data-k="voice"> Veu que llegeix l'elf i els pictogrames</label>
+      <label>Veu <select id="c-voiceName" data-k="voiceName"><option value="__rec">Veu catalana gravada (Ona)</option></select><small id="voiceInfo"></small></label>
+      <label>To de la veu de l'elf <output data-for="elfPitch"></output><input type="range" id="c-elfPitch" data-k="elfPitch" min="0.85" max="1.25" step="0.05"><small>Més a la dreta, veu més aguda i ràpida.</small></label>
+      <label>Velocitat de la veu <output data-for="rate"></output><input type="range" id="c-rate" data-k="rate" min="0.75" max="1.25" step="0.05"></label>
+      <label class="chk"><input type="checkbox" id="c-sound" data-k="sound"> Sons i música</label>
+      <label>Volum <output data-for="vol"></output><input type="range" id="c-vol" data-k="vol" min="0" max="1" step="0.05"></label>
+      <div class="row wide"><button class="pbtn" type="button" id="testElf">🔊 Provar la veu de l'elf</button><button class="pbtn" type="button" id="testNar">🔊 Provar la veu de la frase</button></div>
+    </fieldset>
+
+    <fieldset><legend>Veu Ona descarregable</legend>
+      <p class="wide" style="margin:0">El joc ja porta la veu catalana Ona gravada. Si la descarregueu, l'elf pot dir <b>qualsevol frase, també els noms que escriviu</b>, amb la mateixa veu i to d'elf. Es baixa una sola vegada en aquest navegador (uns 92 MB) i després funciona sense internet.</p>
+      <div class="row wide"><button class="pbtn main" type="button" id="pvDl">⬇ Descarregar la veu Ona</button><button class="pbtn" type="button" id="pvDel" hidden>Esborrar la veu descarregada</button><span id="pvInfo" style="font:700 15px var(--body)"></span></div>
+      <progress id="pvBar" class="wide" max="1" value="0" hidden style="width:100%;height:14px;accent-color:#d62839"></progress>
+    </fieldset>
+
+    <fieldset><legend>Mirada</legend>
+      <label>Temps de permanència per activar <output data-for="dwell"></output><input type="range" id="c-dwell" data-k="dwell" min="300" max="5000" step="100"></label>
+      <label>Tolerància si la mirada surt un moment <output data-for="grace"></output><input type="range" id="c-grace" data-k="grace" min="0" max="1000" step="50"></label>
+      <label>Espera en canviar de pantalla <output data-for="arm"></output><input type="range" id="c-arm" data-k="arm" min="0" max="3000" step="100"><small>Temps en què la mirada no activa res quan surt una pantalla nova.</small></label>
+      <label>Com s'activa
+        <select id="c-act" data-k="act"><option value="both">Mirant (temps de permanència) i també amb clic o tocant</option><option value="gaze">Només mirant</option><option value="click">Només amb clic o tocant la pantalla</option></select></label>
+      <label class="chk"><input type="checkbox" id="c-clock" data-k="clock"> Rellotge que creix mentre mira</label>
+      <label>Color del rellotge <input type="color" id="c-clockCol" data-k="clockCol"></label>
+      <label class="chk"><input type="checkbox" id="c-dot" data-k="dot"> Rodona semitransparent on mira</label>
+      <label>Color de la rodona <input type="color" id="c-dotCol" data-k="dotCol"></label>
+      <label>Mida de la rodona <output data-for="dotSize"></output><input type="range" id="c-dotSize" data-k="dotSize" min="20" max="160" step="5"></label>
+      <label>Transparència de la rodona <output data-for="dotAlpha"></output><input type="range" id="c-dotAlpha" data-k="dotAlpha" min="0.1" max="0.9" step="0.05"></label>
+      <label class="chk"><input type="checkbox" id="c-hideCursor" data-k="hideCursor"> Amagar la fletxa del ratolí</label>
+    </fieldset>
+
+    <p class="credit">Pictogrames: Sergio Palao. Origen: ARASAAC (arasaac.org). Llicència: CC BY-NC-SA. Propietat: Govern d'Aragó. Veu: Ona (UPC, Piper). Fotos de l'elf: aportades per l'escola.</p>
+    <div class="actions2">
+      <button class="pbtn" type="button" id="resetCfg">Restablir valors</button>
+      <button class="pbtn main" type="button" id="closeCfg">Desa i tanca</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<div id="clock" hidden><i></i></div>
+<div id="dot" hidden></div>
