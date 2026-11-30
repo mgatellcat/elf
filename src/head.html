@@ -38,7 +38,8 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .logo{font:700 clamp(40px,8.5vmin,110px)/.95 var(--display);color:var(--snow);text-shadow:0 .6vmin 0 var(--redD),0 0 4vmin rgba(255,201,60,.45);letter-spacing:.02em;text-wrap:balance}
 .logo span{color:var(--gold)}
 .splashrow{display:flex;align-items:flex-end;justify-content:center;gap:2vw;height:42vh;max-width:100%}
-.splashrow .av{height:34vh;aspect-ratio:228/496}
+.splashrow .av{height:36vh}
+.av img{height:100%;width:auto;display:block;filter:drop-shadow(0 .8vmin 1vmin rgba(0,0,0,.35))}
 .splashrow img{height:42vh;filter:drop-shadow(0 1vmin 1.5vmin rgba(0,0,0,.45))}
 .startbtn{font:700 clamp(24px,4.6vmin,54px)/1 var(--display);color:var(--ink);background:var(--gold);border:.5vmin solid var(--ink);border-radius:999px;padding:2.2vmin 6vmin;cursor:pointer;box-shadow:0 .8vmin 0 var(--redD);animation:bob 2.4s ease-in-out infinite}
 .startbtn:focus-visible{outline:4px solid #fff;outline-offset:4px}
@@ -53,8 +54,12 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .stage .elf.on{opacity:1;transform:scale(1)}
 .stage .elf.wiggle{animation:wiggle .5s ease-in-out 3}
 @keyframes wiggle{25%{rotate:-6deg}75%{rotate:6deg}}
-.stage .girl{position:absolute;bottom:3%;height:56%;aspect-ratio:228/496;transition:left 2.2s cubic-bezier(.3,.9,.4,1);z-index:4}
-.stage .girl.bounce svg{animation:hop .6s ease-in-out 2}
+.stage .girl{position:absolute;bottom:2%;height:56%;transition:left 2.2s cubic-bezier(.3,.9,.4,1);z-index:4}
+.stage .girl.bounce .art{animation:hop .6s ease-in-out 2}
+.art{position:relative;display:block;height:100%}
+.art img{height:100%;width:auto;display:block;filter:drop-shadow(0 .8vmin 1vmin rgba(0,0,0,.45))}
+.art .gh{position:absolute;left:0;top:0;opacity:0;transform:scale(.9);transition:opacity .7s,transform .7s cubic-bezier(.4,1.8,.5,1)}
+.hatpop .art .gh{opacity:1;transform:none}.hatpop .art .gp{opacity:0;transition:opacity .7s}
 @keyframes hop{50%{transform:translateY(-5%)}}
 .subs{position:absolute;left:4%;right:4%;bottom:3.5%;text-align:center;font:700 clamp(16px,3.3vmin,40px)/1.2 var(--body);letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;z-index:9;text-wrap:balance}
 .subs:empty{display:none}
@@ -62,14 +67,6 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .board{position:absolute;left:33.5%;top:14.5%;width:24%;height:28%;font:400 clamp(14px,3.1vmin,38px)/1.15 var(--chalk);color:#f4f7ee;text-shadow:0 0 2px rgba(255,255,255,.5);z-index:3;overflow:hidden}
 .banner{position:absolute;left:50%;top:4%;transform:translate(-50%,-160%);font:700 clamp(26px,6.2vmin,80px)/1 var(--display);color:var(--gold);text-shadow:0 .5vmin 0 var(--redD),0 0 3vmin rgba(255,201,60,.6);white-space:nowrap;transition:transform 1s cubic-bezier(.5,1.7,.5,1);z-index:8}
 .banner.on{transform:translate(-50%,0)}
-.hat{transform-box:fill-box;transform-origin:50% 100%}
-.nohat .hat{opacity:0;transform:translateY(-60%) scale(.2)}
-.elfears{opacity:0}
-.hatpop .hat{animation:hatpop .9s cubic-bezier(.4,1.8,.5,1) both}
-.hatpop .elfears{opacity:1;transition:opacity .4s .3s}
-.hatpop .humanears{opacity:0;transition:opacity .4s .3s}
-.withhat .elfears{opacity:1}.withhat .humanears{opacity:0}
-@keyframes hatpop{0%{opacity:0;transform:translateY(-120%) scale(.2) rotate(-30deg)}100%{opacity:1;transform:none}}
 .tp path{stroke-dasharray:1;stroke-dashoffset:1}
 .drawn path,.drawn circle{stroke-dasharray:1;stroke-dashoffset:1}
 .go path,.go circle{animation:draw 2.2s ease-out forwards}
@@ -89,7 +86,7 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .pausebtn b{display:block;font-size:4.4vmin;line-height:1}
 
 .card{--fz:var(--fzN);position:relative;display:flex;flex-direction:column;background:#fff;color:#111;border:var(--bw,.9vmin) solid var(--fz);border-radius:2vmin;overflow:hidden;container-type:size;cursor:pointer;transition:transform .25s,box-shadow .25s}
-.card .lab{flex:none;height:24%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--fz) 28%,#fff);border-bottom:.35vmin solid var(--fz);padding:0 4%;text-align:center}
+.card .lab{flex:none;height:24%;display:flex;align-items:center;justify-content:center;background:#fff;padding:0 4%;text-align:center}
 .card .lab span{font:700 13cqh/1.02 var(--body);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .card .lab span.two{white-space:normal;font-size:9cqh}
 .card .im{flex:1;min-height:0;display:grid;place-items:center;padding:5%}
@@ -122,7 +119,7 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .pickopts .card{width:min(34vw,52vh);height:min(72vh,66vw);background:linear-gradient(180deg,#fff,#eef4ff)}
 .pickopts .card .lab span{font-size:11cqh}
 .pickopts .card .im{padding:3% 8% 2%}
-.pickopts .card .im svg{height:100%;width:auto;max-width:100%}
+.pickopts .card .im img{height:100%;width:auto;max-width:100%;object-fit:contain}
 
 /* ---------- sentence ---------- */
 #sentence .center{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:3vh}
@@ -134,7 +131,7 @@ body.nocursor, body.nocursor *{cursor:none!important}
 .actions .card .im{font-size:12cqh}
 .actions .card .im .big{font:700 44cqh/1 var(--display);color:var(--ink)}
 .duo{display:flex;align-items:flex-end;justify-content:space-between;position:absolute;inset:auto 2vw 2vh 2vw;pointer-events:none;z-index:-1}
-.duo .av{height:30vh;aspect-ratio:228/496}
+.duo .av{height:32vh}
 .duo img{height:28vh;filter:drop-shadow(0 .6vmin .8vmin rgba(0,0,0,.4))}
 
 /* ---------- final ---------- */
@@ -155,12 +152,10 @@ body.nocursor, body.nocursor *{cursor:none!important}
 #pause .card .big{font:700 34cqh/1 var(--display);color:var(--ink)}
 
 /* ---------- gaze feedback ---------- */
-#clock{position:fixed;left:0;top:0;width:120px;height:120px;border-radius:50%;pointer-events:none;z-index:85;--p:0;
-  transform:translate(-50%,-50%) scale(calc(.4 + .6 * var(--p)));
-  background:conic-gradient(var(--clk) calc(var(--p) * 360deg),rgba(255,255,255,.28) 0);
-  box-shadow:0 0 0 .55vmin var(--ink),0 0 3vmin var(--clk);opacity:.92}
-#clock i{position:absolute;left:50%;top:50%;width:6%;height:44%;margin-left:-3%;background:var(--ink);border-radius:9px;transform-origin:50% 0;transform:rotate(calc(var(--p) * 360deg + 180deg))}
-#clock::after{content:"";position:absolute;left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;background:var(--ink)}
+#clock{position:fixed;left:0;top:0;width:120px;height:120px;border-radius:50%;pointer-events:none;z-index:85;--p:0;transform:translate(-50%,-50%)}
+#clock[data-fb=pie]{background:conic-gradient(var(--clk) calc(var(--p) * 360deg),rgba(255,255,255,.35) 0);box-shadow:0 0 0 .45vmin var(--ink),0 0 2.5vmin var(--clk);opacity:.9}
+#clock[data-fb=circle]{background:var(--clk);opacity:.55;transform:translate(-50%,-50%) scale(var(--p))}
+#clock[data-fb=dot]{background:var(--clk);box-shadow:0 0 0 .45vmin var(--ink),0 0 2.5vmin var(--clk);transform:translate(-50%,-50%) scale(calc(.12 + .88 * var(--p)))}
 #dot{position:fixed;left:0;top:0;width:var(--ds);height:var(--ds);margin:calc(var(--ds) / -2) 0 0 calc(var(--ds) / -2);border-radius:50%;background:var(--dc);opacity:var(--da);border:2px solid rgba(255,255,255,.8);pointer-events:none;z-index:86}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:84}
 

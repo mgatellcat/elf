@@ -80,7 +80,7 @@ async function runVideo(){
   const tk = RUN;
   show('video');
   const st = $('#stage');
-  st.innerHTML = classroomSVG() + `<div class="board" id="boardTxt"></div><img class="elf" id="vElf" alt="L'elf de Nadal"><div class="girl" id="vG1" style="left:-22%">${girlSVG('nena1', {hat:false})}</div><div class="girl" id="vG2" style="left:112%">${girlSVG('nena2', {hat:false})}</div><div class="banner" id="vBanner">AJUDANTS DE L'ELF</div><div class="subs" id="vSubs"></div>`;
+  st.innerHTML = classroomSVG() + `<div class="board" id="boardTxt"></div><img class="elf" id="vElf" alt="L'elf de Nadal"><div class="girl" id="vG1" style="left:-30%">${girlArt('nena1', {both:true})}</div><div class="girl" id="vG2" style="left:112%">${girlArt('nena2', {both:true})}</div><div class="banner" id="vBanner">AJUDANTS DE L'ELF</div><div class="subs" id="vSubs"></div>`;
   const elf = $('#vElf'), subs = $('#vSubs');
   const sub = txt => subs.innerHTML = txt ? `<span>${esc(txt.toUpperCase())}</span>` : '';
   const line = async txt => { sub(txt); await say(txt, 'E'); live(tk); };
@@ -101,13 +101,13 @@ async function runVideo(){
   await line(D.elf.v5); await wait(900);
   await move(POS.helpers);
   await line(D.elf.v6);
-  $('#vG1').style.left = '17%'; $('#vG2').style.left = '68%'; sleigh(0, 14);
+  $('#vG1').style.left = '11%'; $('#vG2').style.left = '66%'; sleigh(0, 14);
   await wait(2300);
   const both = !isCustom('nena1') && !isCustom('nena2');
   await line(both || anyVoice() ? `${nameOf('nena1')} i ${nameOf('nena2')}! Voleu ser les meves ajudants?` : D.elf.v7);
   ['#vG1', '#vG2'].forEach(s => $(s).classList.add('bounce'));
   sub(D.girl.yes); await say(D.girl.yes, 'N'); live(tk);
-  ['#vG1', '#vG2'].forEach(s => { $(s + ' svg').setAttribute('class', 'hatpop'); burstEl($(s), 30); });
+  ['#vG1', '#vG2'].forEach(s => { $(s).classList.add('hatpop'); burstEl($(s), 40); });
   sfx.magic(); confetti(160); $('#vBanner').classList.add('on');
   await line(D.elf.v9); sub('');
   await wait(1800);
@@ -119,7 +119,7 @@ async function pickGirl(){
   const tk = RUN; show('pick');
   const box = $('#pickOpts'); box.innerHTML = '';
   const cards = ['nena1', 'nena2'].map(id => {
-    const c = card({p:0, fz:'P', w:nameOf(id).toUpperCase()}); $('.im', c).innerHTML = girlSVG(id, {hat:true}); c._girl = id; box.appendChild(c); return c;
+    const c = card({p:0, fz:'P', w:nameOf(id).toUpperCase()}); $('.im', c).innerHTML = girlArt(id, {hat:true}); c._girl = id; box.appendChild(c); return c;
   });
   fitLabels(box);
   const pr = waitGaze(cards);
@@ -208,7 +208,7 @@ async function sentenceScreen(tr){
   const tk = RUN; show('sentence');
   const strip = $('#sentStrip'); renderStrip(strip, tr);
   $('#sentText').textContent = sentenceText(tr);
-  $('#sentDuo').innerHTML = `<div class="av">${girlSVG(S.girl, {hat:true})}</div><img alt="" src="${ELF['1']}">`;
+  $('#sentDuo').innerHTML = `<div class="av">${girlArt(S.girl, {hat:true})}</div><img alt="" src="${ELF['1']}">`;
   const acts = $('#sentActs'); acts.innerHTML = '';
   const listen = bigCard('ESCOLTAR', '🔊', 'M'), go = bigCard('CONTINUAR', '➜', 'S');
   acts.append(listen, go); fitLabels(acts);
@@ -325,7 +325,7 @@ async function stripCanvas(tr){
   for (let i = 0; i < ps.length; i++) {
     const p = ps[i], x = i * (W + gap), col = FZC[p.fz];
     c.save(); rrect(c, x + 6, 6, W - 12, H - 12, 24); c.fillStyle = '#fff'; c.fill(); c.clip();
-    c.fillStyle = mixWhite(col, .7); c.fillRect(x, 0, W, LB); c.fillStyle = col; c.fillRect(x, LB - 5, W, 5); c.restore();
+    c.restore();
     rrect(c, x + 6, 6, W - 12, H - 12, 24); c.lineWidth = 12; c.strokeStyle = col; c.stroke();
     // word in capitals, above the picture
     c.fillStyle = '#111'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -348,11 +348,10 @@ async function stripCanvas(tr){
   return cv;
 }
 async function avatarPng(id){
-  const svg = girlSVG(id, {hat:true}).replace('<g class="humanears">', '<g display="none">').replace('<g class="elfears">', '<g>');
-  const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
-  const cv = document.createElement('canvas'); cv.width = 464; cv.height = 996;
-  if (im) cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-  return cv.toDataURL('image/png');
+  const im = await loadImg(GIRLIMG[id].hat);
+  const cv = document.createElement('canvas'); cv.width = im ? im.width : 10; cv.height = im ? im.height : 10;
+  if (im) cv.getContext('2d').drawImage(im, 0, 0);
+  return {data:cv.toDataURL('image/png'), ar:cv.width / cv.height};
 }
 async function buildPdf(){
   const {jsPDF} = window.jspdf;
@@ -361,7 +360,7 @@ async function buildPdf(){
   const av = await avatarPng(S.girl), elf = await loadImg(ELF['3']);
   let elfData = null; if (elf) { const cv = document.createElement('canvas'); cv.width = elf.width; cv.height = elf.height; cv.getContext('2d').drawImage(elf, 0, 0); elfData = cv.toDataURL('image/png'); }
   const foot = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(90); doc.text("Pictogrames: Sergio Palao. Origen: ARASAAC (arasaac.org). Llicència: CC BY-NC-SA. Propietat: Govern d'Aragó.", 148.5, 204, {align:'center'}); };
-  doc.addImage(av, 'PNG', 12, 6, 17, 36.5);
+  doc.addImage(av.data, 'PNG', 12, 6, 38 * av.ar, 38);
   if (elfData) doc.addImage(elfData, 'PNG', 297 - 12 - 16, 6, 16, 16 * elf.height / elf.width);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(158, 20, 36);
   doc.text("LES TRASTADES DE L'ELF", 148.5, 20, {align:'center'});
@@ -468,7 +467,7 @@ function closeSettings(){ saveCfg(); applyCfg(); $('#settings').hidden = true; a
 
 /* ===================== BOOT ===================== */
 function boot(){
-  $('#splashRow').innerHTML = `<div class="av">${girlSVG('nena1', {hat:true})}</div><img alt="L'elf de Nadal" src="${ELF['3']}"><div class="av">${girlSVG('nena2', {hat:true})}</div>`;
+  $('#splashRow').innerHTML = `<div class="av">${girlArt('nena1', {hat:true})}</div><img alt="L'elf de Nadal" src="${ELF['3']}"><div class="av">${girlArt('nena2', {hat:true})}</div>`;
   setupSettings(); setupPause(); applyCfg(); syncInputs(); pvCheck();
   $('#startBtn').addEventListener('click', () => {
     ac();

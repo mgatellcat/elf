@@ -97,8 +97,9 @@
       <label>Espera en canviar de pantalla <output data-for="arm"></output><input type="range" id="c-arm" data-k="arm" min="0" max="3000" step="100"><small>Temps en què la mirada no activa res quan surt una pantalla nova.</small></label>
       <label>Com s'activa
         <select id="c-act" data-k="act"><option value="both">Mirant (temps de permanència) i també amb clic o tocant</option><option value="gaze">Només mirant</option><option value="click">Només amb clic o tocant la pantalla</option></select></label>
-      <label class="chk"><input type="checkbox" id="c-clock" data-k="clock"> Rellotge que creix mentre mira</label>
-      <label>Color del rellotge <input type="color" id="c-clockCol" data-k="clockCol"></label>
+      <label>Indicador mentre mira
+        <select id="c-fb" data-k="fb"><option value="pie">Formatge creixent</option><option value="circle">Cercle creixent</option><option value="dot">Punt creixent</option><option value="none">Cap indicador</option></select></label>
+      <label>Color de l'indicador <input type="color" id="c-clockCol" data-k="clockCol"></label>
       <label class="chk"><input type="checkbox" id="c-dot" data-k="dot"> Rodona semitransparent on mira</label>
       <label>Color de la rodona <input type="color" id="c-dotCol" data-k="dotCol"></label>
       <label>Mida de la rodona <output data-for="dotSize"></output><input type="range" id="c-dotSize" data-k="dotSize" min="20" max="160" step="5"></label>
@@ -115,5 +116,5 @@
 </div>
 
 <canvas id="fx"></canvas>
-<div id="clock" hidden><i></i></div>
+<div id="clock" hidden data-fb="pie"></div>
 <div id="dot" hidden></div>
