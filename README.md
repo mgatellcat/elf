@@ -7,7 +7,7 @@ Tot és en català, amb pictogrames d'ARASAAC, la paraula en majúscules a sobre
 ## Com s'hi juga
 
 1. **Vídeo de l'elf.** L'elf de l'aula fa trastades de nit: paper de vàter a la taquilla, un dibuix a la taula i un missatge de broma a la pissarra. Després nomena les dues nenes ajudants de l'elf.
-2. **Qui vols ser avui?** L'alumna tria el seu avatar: il·lustracions de les dues nenes amb cadira basculant infantil; al vídeo se'ls posa el barret d'elf.
+2. **Qui vols ser avui?** L'alumna tria el seu avatar: il·lustracions de les dues nenes amb cadira basculant infantil; al vídeo es transformen en ajudants de l'elf, amb roba i barret de Nadal.
 3. **La frase, en 4 passos:** A QUI → QUÈ FARÀ L'ELF → QUÈ → ON (o AMB QUÈ).
    > VULL QUE · LA MESTRA · ES TROBI · L'ELF · POSANT · PAPER DE WC · A LA TAQUILLA
 4. **Escoltar la frase.** Es llegeix paraula per paraula i després sencera.
@@ -72,6 +72,6 @@ Per regenerar els àudios, poseu el model `ona.onnx` a `src/`.
 - Veu: Ona (UPC), model per a Piper.
 - [jsPDF](https://github.com/parallax/jsPDF) (llicència MIT) per generar el PDF.
 - Fotos de l'elf: aportades per l'escola.
-- Il·lustracions de les nenes: aportades per l'escola (el barret d'elf s'hi afegeix al joc).
+- Il·lustracions de les nenes (amb i sense barret de Nadal): aportades per l'escola.
 
 Ús educatiu i no comercial.
