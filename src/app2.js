@@ -27,49 +27,46 @@ function pauseOff(){ paused = false; $('#pause').hidden = true; arm(); say(D.elf
 
 /* ===================== VIDEO (made from the school's elf photos) ===================== */
 function classroomSVG(){
-  const locker = x => `<rect x="${x}" y="232" width="116" height="528" rx="6" fill="#3f7fd6" stroke="#1d3d73" stroke-width="5"/>`
-    + [0, 1, 2, 3].map(i => `<rect x="${x + 30}" y="${262 + i * 14}" width="56" height="6" rx="3" fill="#1d3d73"/>`).join('')
-    + `<rect x="${x + 92}" y="470" width="10" height="44" rx="5" fill="#d9dbe3" stroke="#1d3d73" stroke-width="3"/>`;
-  const bulbs = Array.from({length:15}, (_, i) => { const x = 520 + i * 40, y = 100 + Math.sin(i * 1.1) * 8; return `<circle cx="${x}" cy="${y}" r="9" fill="${['#ffc93c', '#d62839', '#2fae4e', '#7cc8ff'][i % 4]}"/>`; }).join('');
-  const stars = Array.from({length:14}, () => `<circle cx="${1190 + Math.random() * 260}" cy="${92 + Math.random() * 250}" r="${1 + Math.random() * 2.2}" fill="#fff" opacity="${.5 + Math.random() * .5}"/>`).join('');
+  const K = '#1c1a1f', O = `stroke="${K}" stroke-width="6" stroke-linejoin="round"`;
+  const locker = x => `<rect x="${x}" y="232" width="116" height="528" rx="8" fill="#2f8f86" ${O}/>`
+    + [0, 1, 2, 3].map(i => `<rect x="${x + 30}" y="${264 + i * 15}" width="56" height="7" rx="3.5" fill="${K}"/>`).join('')
+    + `<rect x="${x + 90}" y="468" width="12" height="48" rx="6" fill="#f4ead7" stroke="${K}" stroke-width="4"/>`;
+  const bulbs = Array.from({length:15}, (_, i) => { const x = 520 + i * 40, y = 100 + Math.sin(i * 1.1) * 8; return `<circle cx="${x}" cy="${y}" r="10" fill="${['#f2c230', '#d9342b', '#2f8f86', '#f08a63'][i % 4]}" stroke="${K}" stroke-width="3.5"/>`; }).join('');
+  const stars = Array.from({length:12}, () => `<circle cx="${1200 + Math.random() * 240}" cy="${100 + Math.random() * 240}" r="${2 + Math.random() * 2.5}" fill="#fffaf1"/>`).join('');
+  const paper = (d, w) => `<path pathLength="1" d="${d}" stroke="${K}" stroke-width="${w + 10}" fill="none" stroke-linecap="round"/><path pathLength="1" d="${d}" stroke="#fffaf1" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const ink = (el) => el.replace('/>', ` stroke-linecap="round" stroke-linejoin="round"/>`);
   return `<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4a80"/><stop offset="1" stop-color="#1b2f55"/></linearGradient>
-  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1430"/><stop offset="1" stop-color="#28467e"/></linearGradient>
-  <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
-  <rect width="1600" height="900" fill="url(#wl)"/>
-  <rect y="640" width="1600" height="122" fill="#203a68"/><rect y="636" width="1600" height="8" fill="#16294d"/>
-  <rect y="760" width="1600" height="140" fill="#7a5340"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 220 - 60} 900 L${i * 220 + 40} 760" stroke="#5e3e30" stroke-width="4"/>`).join('')}<rect y="756" width="1600" height="8" fill="#5e3e30"/>
-  <rect x="1180" y="80" width="280" height="290" rx="10" fill="url(#sk)" stroke="#f3eee2" stroke-width="16"/><path d="M1320 80 V370 M1180 225 H1460" stroke="#f3eee2" stroke-width="10"/>
-  <circle cx="1410" cy="135" r="26" fill="#fff6d5"/><circle cx="1422" cy="128" r="22" fill="#0e1a3a"/>${stars}
-  <path d="M1172 370 H1468 L1480 388 H1160 Z" fill="#f3eee2"/>
-  <rect x="510" y="110" width="580" height="310" rx="10" fill="#8a5a3a"/><rect x="530" y="128" width="540" height="272" rx="4" fill="#1f5e3b"/>
-  <path d="M560 160 Q700 150 820 170 M600 360 Q760 350 960 372" stroke="#2f7a52" stroke-width="10" fill="none" opacity=".5"/>
-  <rect x="500" y="406" width="600" height="16" rx="4" fill="#6e452c"/><rect x="560" y="398" width="34" height="10" rx="3" fill="#fff"/><rect x="610" y="398" width="24" height="10" rx="3" fill="#ffc93c"/>
-  <path d="M510 98 Q800 130 1090 98" stroke="#1d3d22" stroke-width="5" fill="none"/><g class="lights">${bulbs}</g>
+  <rect width="1600" height="900" fill="#2c3e6b"/>
+  <g opacity=".18">${Array.from({length:30}, (_, i) => `<circle cx="${(i * 137) % 1600}" cy="${40 + (i * 89) % 560}" r="3" fill="#f4ead7"/>`).join('')}</g>
+  <rect x="-10" y="636" width="1620" height="128" fill="#24345a" ${O}/>
+  <rect x="-10" y="760" width="1620" height="150" fill="#b06a4a" ${O}/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 220 - 60} 900 L${i * 220 + 40} 764" stroke="${K}" stroke-width="4" opacity=".55"/>`).join('')}
+  <rect x="1180" y="80" width="280" height="290" rx="12" fill="#18264a" stroke="#f4ead7" stroke-width="18"/><rect x="1171" y="71" width="298" height="308" rx="16" fill="none" stroke="${K}" stroke-width="6"/>
+  <path d="M1320 80 V370 M1180 225 H1460" stroke="#f4ead7" stroke-width="12"/>
+  <circle cx="1410" cy="138" r="28" fill="#f2c230" stroke="${K}" stroke-width="5"/><circle cx="1424" cy="130" r="23" fill="#18264a"/>${stars}
+  <path d="M1164 372 H1476 L1490 392 H1150 Z" fill="#f4ead7" ${O}/>
+  <rect x="510" y="110" width="580" height="310" rx="12" fill="#a8683f" ${O}/><rect x="532" y="130" width="536" height="268" rx="6" fill="#2e6b4f" stroke="${K}" stroke-width="5"/>
+  <path d="M560 165 Q700 155 820 175 M600 360 Q760 350 960 372" stroke="#3f8263" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <rect x="498" y="404" width="604" height="20" rx="6" fill="#8a5233" ${O}/><rect x="560" y="394" width="36" height="12" rx="4" fill="#fffaf1" stroke="${K}" stroke-width="3"/><rect x="612" y="394" width="26" height="12" rx="4" fill="#f2c230" stroke="${K}" stroke-width="3"/>
+  <path d="M510 98 Q800 130 1090 98" stroke="${K}" stroke-width="5" fill="none"/><g class="lights">${bulbs}</g>
   ${locker(60)}${locker(178)}${locker(296)}
   <g class="tp">
-    <path pathLength="1" d="M240 228 C226 300 262 352 234 424 S214 520 250 600 S228 700 246 762" stroke="#c9cfdc" stroke-width="30" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M240 228 C226 300 262 352 234 424 S214 520 250 600 S228 700 246 762" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M236 228 C196 262 146 304 138 384 S118 500 152 566 S120 680 130 744" stroke="#c9cfdc" stroke-width="30" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M236 228 C196 262 146 304 138 384 S118 500 152 566 S120 680 130 744" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M244 228 C292 262 344 322 330 402 S352 520 320 602 S334 700 314 756" stroke="#c9cfdc" stroke-width="30" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M244 228 C292 262 344 322 330 402 S352 520 320 602 S334 700 314 756" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M70 236 Q160 320 238 236 Q320 320 410 236" stroke="#c9cfdc" stroke-width="26" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M70 236 Q160 320 238 236 Q320 320 410 236" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/>
+    ${paper('M240 228 C226 300 262 352 234 424 S214 520 250 600 S228 700 246 762', 22)}
+    ${paper('M236 228 C196 262 146 304 138 384 S118 500 152 566 S120 680 130 744', 22)}
+    ${paper('M244 228 C292 262 344 322 330 402 S352 520 320 602 S334 700 314 756', 22)}
+    ${paper('M70 236 Q160 320 238 236 Q320 320 410 236', 18)}
   </g>
-  <rect x="1080" y="598" width="460" height="30" rx="6" fill="#b07a4f" stroke="#6e452c" stroke-width="5"/>
-  <rect x="1110" y="628" width="400" height="132" fill="#9a6a43" stroke="#6e452c" stroke-width="5"/>
-  <path d="M1452 598 L1480 520 L1508 598 Z" fill="#2fae4e" stroke="#1d5e33" stroke-width="4"/><path d="M1480 506 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ffc93c"/>
-  <rect x="1216" y="640" width="190" height="112" fill="#fffdf6" stroke="#d7cfbd" stroke-width="3"/><rect x="1288" y="632" width="46" height="16" fill="#f2e6a6" opacity=".9"/>
+  <rect x="1080" y="596" width="460" height="32" rx="8" fill="#d39461" ${O}/>
+  <rect x="1110" y="628" width="400" height="132" fill="#b9784a" ${O}/>
+  <path d="M1452 598 L1480 518 L1508 598 Z" fill="#2f8f86" ${O}/><path d="M1480 502 l6 12 13 1 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -1z" fill="#f2c230" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="1216" y="640" width="190" height="112" fill="#fffaf1" stroke="${K}" stroke-width="5"/><rect x="1288" y="630" width="46" height="18" fill="#f2c230" opacity=".85" stroke="${K}" stroke-width="3"/>
   <g class="drawn">
-    <circle pathLength="1" cx="1252" cy="672" r="16" stroke="#f2b500" stroke-width="6" fill="none"/>
-    <path pathLength="1" d="M1252 646 V638 M1252 698 V706 M1226 672 H1218 M1278 672 H1286" stroke="#f2b500" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M1312 742 V704 L1340 682 L1368 704 V742 Z" stroke="#d62839" stroke-width="6" fill="none" stroke-linejoin="round"/>
-    <path pathLength="1" d="M1332 742 V722 H1348 V742" stroke="#2f7fe0" stroke-width="5" fill="none"/>
-    <path pathLength="1" d="M1232 740 Q1260 716 1288 740 T1300 728" stroke="#2fae4e" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path pathLength="1" d="M1384 668 C1374 654 1358 664 1384 686 C1410 664 1394 654 1384 668 Z" stroke="#e0479e" stroke-width="5" fill="none"/>
+    ${ink(`<circle pathLength="1" cx="1252" cy="672" r="16" stroke="#f08a63" stroke-width="7" fill="none"/>`)}
+    ${ink(`<path pathLength="1" d="M1252 646 V638 M1252 698 V706 M1226 672 H1218 M1278 672 H1286" stroke="#f08a63" stroke-width="6" fill="none"/>`)}
+    ${ink(`<path pathLength="1" d="M1312 742 V704 L1340 682 L1368 704 V742 Z" stroke="#d9342b" stroke-width="7" fill="none"/>`)}
+    ${ink(`<path pathLength="1" d="M1332 742 V722 H1348 V742" stroke="#2c3e6b" stroke-width="6" fill="none"/>`)}
+    ${ink(`<path pathLength="1" d="M1232 740 Q1260 716 1288 740 T1300 728" stroke="#2f8f86" stroke-width="7" fill="none"/>`)}
+    ${ink(`<path pathLength="1" d="M1384 668 C1374 654 1358 664 1384 686 C1410 664 1394 654 1384 668 Z" stroke="#d9694f" stroke-width="6" fill="none"/>`)}
   </g>
-  <rect width="1600" height="900" fill="url(#vg)"/>
   </svg>`;
 }
 const POS = {
@@ -101,7 +98,7 @@ async function runVideo(){
   await line(D.elf.v5); await wait(900);
   await move(POS.helpers);
   await line(D.elf.v6);
-  $('#vG1').style.left = '11%'; $('#vG2').style.left = '66%'; sleigh(0, 14);
+  $('#vG1').style.left = '10%'; $('#vG2').style.left = '66%'; sleigh(0, 14);
   await wait(2300);
   const both = !isCustom('nena1') && !isCustom('nena2');
   await line(both || anyVoice() ? `${nameOf('nena1')} i ${nameOf('nena2')}! Voleu ser les meves ajudants?` : D.elf.v7);
@@ -362,7 +359,7 @@ async function buildPdf(){
   const foot = () => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(90); doc.text("Pictogrames: Sergio Palao. Origen: ARASAAC (arasaac.org). Llicència: CC BY-NC-SA. Propietat: Govern d'Aragó.", 148.5, 204, {align:'center'}); };
   doc.addImage(av.data, 'PNG', 12, 6, 38 * av.ar, 38);
   if (elfData) doc.addImage(elfData, 'PNG', 297 - 12 - 16, 6, 16, 16 * elf.height / elf.width);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(158, 20, 36);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.setTextColor(168, 67, 47);
   doc.text("LES TRASTADES DE L'ELF", 148.5, 20, {align:'center'});
   doc.setFontSize(14); doc.setTextColor(30, 30, 30);
   doc.text(`AJUDANT DE L'ELF: ${nm.toUpperCase()}   ·   ${date}`, 148.5, 30, {align:'center'});
@@ -371,7 +368,7 @@ async function buildPdf(){
   for (let i = 0; i < S.list.length; i++) {
     const tr = S.list[i], cv = await stripCanvas(tr), h = SW * cv.height / cv.width;
     if (onPage === 3) { foot(); doc.addPage(); y = 14; onPage = 0; }
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(158, 20, 36);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(168, 67, 47);
     doc.text(`TRASTADA ${i + 1}`, x0, y);
     doc.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', x0, y + 2, SW, h);
     doc.setFontSize(13); doc.setTextColor(20, 20, 20);

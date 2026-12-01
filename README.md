@@ -7,12 +7,16 @@ Tot és en català, amb pictogrames d'ARASAAC, la paraula en majúscules a sobre
 ## Com s'hi juga
 
 1. **Vídeo de l'elf.** L'elf de l'aula fa trastades de nit: paper de vàter a la taquilla, un dibuix a la taula i un missatge de broma a la pissarra. Després nomena les dues nenes ajudants de l'elf.
-2. **Qui vols ser avui?** L'alumna tria el seu avatar: il·lustracions d'estil manga de les dues nenes amb cadira basculant infantil (tipus Zippie TS) i barret d'elf.
+2. **Qui vols ser avui?** L'alumna tria el seu avatar: il·lustracions de les dues nenes amb cadira basculant infantil; al vídeo se'ls posa el barret d'elf.
 3. **La frase, en 4 passos:** A QUI → QUÈ FARÀ L'ELF → QUÈ → ON (o AMB QUÈ).
    > VULL QUE · LA MESTRA · ES TROBI · L'ELF · POSANT · PAPER DE WC · A LA TAQUILLA
 4. **Escoltar la frase.** Es llegeix paraula per paraula i després sencera.
 5. **Preguntes de l'elf** (QUI, QUÈ, ON i SÍ/NO). Si s'equivoca, rep ajuda visual.
 6. **Pantalla final** amb totes les trastades i un **PDF per imprimir**.
+
+## Estil
+
+Còmic pla com les il·lustracions de les nenes: fons de paper, contorns negres gruixuts i colors terracota, verd petroli i blau marí. Les fotos de l'elf porten un contorn negre perquè lliguin amb els dibuixos.
 
 ## Persones, verbs i complements
 
@@ -56,7 +60,7 @@ La carpeta `src/` conté les peces i els scripts de construcció:
 | --- | --- |
 | `data.json` | Textos, persones, verbs, objectes, llocs i identificadors dels pictogrames |
 | `head.html`, `body.html`, `app1.js`, `app2.js` | Estil, pantalles i lògica |
-| `picto.json`, `elf.json`, `girls.json`, `voice.json` | Pictogrames, fotos de l'elf, il·lustracions de les nenes i àudios ja codificats |
+| `picto.json`, `elf.json` / `elf_ink.json`, `girls.json`, `voice.json` | Pictogrames, fotos de l'elf, il·lustracions de les nenes i àudios ja codificats |
 | `gen_audio.py` | Regenera els àudios amb [Piper](https://github.com/rhasspy/piper) i el model `ca_ES-upc_ona-medium` |
 | `build.py` | Torna a generar `index.html` |
 
@@ -68,6 +72,6 @@ Per regenerar els àudios, poseu el model `ona.onnx` a `src/`.
 - Veu: Ona (UPC), model per a Piper.
 - [jsPDF](https://github.com/parallax/jsPDF) (llicència MIT) per generar el PDF.
 - Fotos de l'elf: aportades per l'escola.
-- Il·lustracions de les nenes: generades amb Canva.
+- Il·lustracions de les nenes: aportades per l'escola (el barret d'elf s'hi afegeix al joc).
 
 Ús educatiu i no comercial.
