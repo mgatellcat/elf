@@ -6,6 +6,7 @@ function show(id){
   if (sl && !sl.childElementCount) snow(sl);
   $$('.elfhead').forEach(e => e.style.backgroundImage = `url(${ELF['2']})`);
   $('#admGame').hidden = id === 'splash' || id === 'video';
+  curScreen = id; setCursor();
   arm();
 }
 function toast(txt, ms = 2600){
@@ -18,12 +19,9 @@ function bigCard(label, icon, fz = 'M'){
 
 /* ===================== PAUSE ===================== */
 function setupPause(){
-  $$('[data-pause]').forEach(el => { el.setAttribute('data-always', ''); onGaze(el, () => pauseOn()); });
-  const r = bigCard('TORNEM-HI', '▶', 'S'); r.setAttribute('data-always', ''); onGaze(r, () => pauseOff());
-  $('#resumeSlot').appendChild(r); fitLabels($('#pause'));
+  $$('[data-pause]').forEach(el => { el.setAttribute('data-always', ''); onGaze(el, () => togglePause()); });
+  drawFab();
 }
-function pauseOn(){ if (paused) return; paused = true; hush(); $('#pause').hidden = false; fitLabels($('#pause')); arm(); say(D.elf.pause, 'E'); }
-function pauseOff(){ paused = false; $('#pause').hidden = true; arm(); say(D.elf.back, 'E'); }
 
 /* ===================== VIDEO (made from the school's elf photos) ===================== */
 function classroomSVG(){
@@ -212,8 +210,8 @@ async function sentenceScreen(tr){
   await say(D.elf.listen, 'E'); live(tk);
   await readSentence(tr, strip); live(tk);
   sfx.ok(); confetti(90);
-  for (;;) {
-    const hit = await waitGaze([listen, go]); live(tk);
+  for (let fresh = true; ; fresh = false) {
+    const hit = await waitGaze([listen, go], {fresh}); live(tk);
     sfx.select();
     if (hit === listen) { await readSentence(tr, strip, false); live(tk); continue; }
     break;
@@ -267,7 +265,7 @@ async function quiz(tr){
       cards = cards.filter(c => c !== hit);
       const sl = $(`[data-key="${slot}"]`, stripEl); if (sl && cfg.qStrip) sl.classList.add('say');
       if (misses >= 2 || cards.length === 1) cards.forEach(c => c._item.id === correct && c.classList.add('hint'));
-      pr = waitGaze(cards);
+      pr = waitGaze(cards, {fresh:false});
       await say(D.elf.ko, 'E');
       if (sl) sl.classList.remove('say');
     }
@@ -302,8 +300,8 @@ async function finalScreen(){
   acts.append(pdf, again); fitLabels(acts);
   confetti(160); sfx.ok();
   say(D.elf.end, 'E');
-  for (;;) {
-    const hit = await waitGaze([pdf, again]); live(tk);
+  for (let fresh = true; ; fresh = false) {
+    const hit = await waitGaze([pdf, again], {fresh}); live(tk);
     sfx.select();
     if (hit === pdf) { await savePdf(); continue; }
     return 'again';

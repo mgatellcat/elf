@@ -30,7 +30,10 @@ Còmic pla com les il·lustracions de les nenes: fons de paper, contorns negres 
 - **Rodona semitransparent** que mostra on mira l'alumna: en pots triar el color, la mida i la transparència.
 - **Tolerància** si la mirada surt un moment, i **espera en canviar de pantalla**.
 - Activació **mirant**, amb **clic** o **tocant la pantalla**.
-- **Botó DESCANSAR**, que també s'activa amb la mirada.
+- **Botó DESCANSAR LA MIRADA** a totes les pantalles amb opcions, com al Mira i Brilla: és silenciós, no tapa la pantalla i, mentre està en pausa, només respon aquest botó.
+- **Cada pantalla nova pot començar en pausa**, per mirar-ho tot amb calma abans de triar.
+- **L'opció que queda sota la mirada en canviar de pantalla no s'activa** fins que la mirada en surt i hi torna.
+- **La fletxa del ratolí s'amaga** durant el joc (es veu la rodona de la mirada).
 
 ## Veu
 

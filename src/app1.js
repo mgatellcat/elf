@@ -13,24 +13,26 @@ class Abort extends Error {}
 const timers = new Set();
 function wait(ms){ const t = RUN; return new Promise((res, rej) => { const id = setTimeout(() => { timers.delete(id); t === RUN ? res() : rej(new Abort()); }, ms); timers.add(id); }); }
 function live(t){ if (t !== RUN) throw new Abort(); }
-function newRun(){ RUN++; timers.forEach(clearTimeout); timers.clear(); hush(); stopMusic(); paused = false; $('#pause').hidden = true; }
+function newRun(){ RUN++; timers.forEach(clearTimeout); timers.clear(); hush(); stopMusic(); unpause(); }
 
 /* ===================== CONFIG ===================== */
-const DEF = {v:1, nm1:'', nm2:'', fixChar:'', video:true, logoM:false, fisioM:false,
+const DEF = {v:2, startPaused:true, nm1:'', nm2:'', fixChar:'', video:true, logoM:false, fisioM:false,
   people:D.people.map(p => p.id), verbs:D.verbs.map(v => v.id),
   nq:4, qopts:4, ynq:true, qStrip:true, more:true,
   voice:true, voiceName:'__rec', elfPitch:1, rate:1, sound:true, vol:0.85,
-  dwell:1500, grace:300, arm:800, act:'both', fb:'pie', clockCol:'#ffd400', dot:true, dotCol:'#ff2fa0', dotSize:60, dotAlpha:0.35, hideCursor:false};
+  dwell:1500, grace:300, arm:800, act:'both', fb:'pie', clockCol:'#ffd400', dot:true, dotCol:'#ff2fa0', dotSize:60, dotAlpha:0.35, hideCursor:true};
 let cfg = Object.assign({}, DEF);
-try { const s = JSON.parse(localStorage.getItem('ajudantsElfCfg') || 'null'); if (s) cfg = Object.assign({}, DEF, s); } catch(e) {}
+try { const s = JSON.parse(localStorage.getItem('ajudantsElfCfg') || 'null'); if (s) { cfg = Object.assign({}, DEF, s); if (!s.v || s.v < 2) { cfg.hideCursor = true; cfg.startPaused = true; cfg.v = 2; } } } catch(e) {}
 const saveCfg = () => { try { localStorage.setItem('ajudantsElfCfg', JSON.stringify(cfg)); } catch(e) {} };
 function applyCfg(){
   const r = document.documentElement.style;
   r.setProperty('--clk', cfg.clockCol); r.setProperty('--dc', cfg.dotCol);
   r.setProperty('--ds', cfg.dotSize + 'px'); r.setProperty('--da', cfg.dotAlpha);
-  document.body.classList.toggle('nocursor', !!cfg.hideCursor);
+  setCursor();
   if (master) master.gain.value = cfg.sound ? cfg.vol : 0;
 }
+let curScreen = 'splash';
+const setCursor = () => document.body.classList.toggle('nocursor', !!cfg.hideCursor && curScreen !== 'splash');
 const GDEF = {nena1:'Lluna', nena2:'Mar'};
 const nameOf = c => ((c === 'nena1' ? cfg.nm1 : cfg.nm2) || '').trim() || GDEF[c];
 const isCustom = c => nameOf(c) !== GDEF[c];
@@ -38,7 +40,7 @@ const anyVoice = () => cfg.voiceName !== '__rec';     // a voice that can say an
 
 /* ===================== GAZE / DWELL ENGINE ===================== */
 const G = {x:-9999, y:-9999, cur:null, start:0, seen:0, cool:null};
-let lock = false, armAt = 0, paused = false;
+let lock = false, armAt = 0, paused = false, pauseAt = 0;
 const clockEl = $('#clock'), dotEl = $('#dot');
 addEventListener('pointermove', e => {
   G.x = e.clientX; G.y = e.clientY;
@@ -80,12 +82,25 @@ document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('[data-gaze]');
   if (el) activate(el);
 });
-function waitGaze(els){
+/* fresh = a new screen or question: it can start paused (as in Mira i Brilla), and whatever is under the
+   pointer right now does not count until the gaze leaves it and comes back */
+function waitGaze(els, {fresh = true} = {}){
   const t = RUN; arm();
   return new Promise((res, rej) => {
     els.forEach(el => onGaze(el, hit => { els.forEach(offGaze); if (t !== RUN) return rej(new Abort()); res(hit); }));
+    if (fresh) {
+      autoPause();
+      const h = G.x > -999 ? document.elementFromPoint(G.x, G.y) : null, under = h && h.closest ? h.closest('[data-gaze]') : null;
+      if (under) G.cool = under;
+    }
   });
 }
+/* "rest your eyes" button: silent (no voice, no sound), never covers the screen; while paused only it answers */
+function drawFab(){ $$('[data-pause]').forEach(f => { f.classList.toggle('on', paused); f.innerHTML = `<img alt="" src="${picSrc(paused ? F.jugar.p : F.descansar.p)}"><span>${paused ? 'TORNAR A JUGAR' : 'DESCANSAR LA MIRADA'}</span>`; }); }
+function setPaused(v){ paused = v; document.body.classList.toggle('gz-paused', v); clearCur(); drawFab(); }
+function unpause(){ setPaused(false); }
+function autoPause(){ if (cfg.startPaused) setPaused(true); }
+function togglePause(){ const now = performance.now(); if (now - pauseAt < 1200) return; pauseAt = now; setPaused(!paused); }
 
 /* ===================== SOUND ===================== */
 let actx = null, master = null, musicStop = null;
